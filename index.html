@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fratelli Corsa</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      background: #050505;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 42%, rgba(0,0,0,.12) 100%),
+        url("hero-fratelli-corsa.png");
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding: 36px 5vw;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 900;
+      font-size: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      background: white;
+      color: black;
+      padding: 6px 10px;
+      margin-left: 4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 56px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      margin-top: 18vh;
+    }
+
+    h1 {
+      font-size: clamp(70px, 11vw, 165px);
+      line-height: .82;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: -5px;
+      font-weight: 1000;
+    }
+
+    .line {
+      width: 260px;
+      height: 2px;
+      background: white;
+      margin: 26px 0 40px;
+    }
+
+    .subhead {
+      max-width: 520px;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      line-height: 1.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 70px;
+      margin-top: 42px;
+      border: 1px solid rgba(255,255,255,.7);
+      color: white;
+      text-decoration: none;
+      padding: 18px 28px;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: 1px;
+      transition: .3s ease;
+    }
+
+    .button:hover {
+      background: white;
+      color: black;
+    }
+
+    .tag {
+      position: absolute;
+      right: 5vw;
+      bottom: 6vh;
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+
+    section {
+      padding: 110px 8vw;
+    }
+
+    .about {
+      background: #0b0b0b;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: clamp(46px, 7vw, 96px);
+      line-height: .9;
+      text-transform: uppercase;
+      font-style: italic;
+      letter-spacing: -3px;
+    }
+
+    .about p {
+      font-size: 24px;
+      line-height: 1.35;
+      color: #e8e8e8;
+      max-width: 760px;
+    }
+
+    .cards {
+      background: #050505;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      border: 1px solid #333;
+      padding: 34px;
+      min-height: 260px;
+    }
+
+    .card h3 {
+      text-transform: uppercase;
+      font-size: 24px;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .card p {
+      color: #aaa;
+      line-height: 1.6;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 34px 5vw;
+      border-top: 1px solid #222;
+      display: flex;
+      justify-content: space-between;
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        display: none;
+      }
+
+      .about,
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .tag {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="hero">
+    <header>
+      <div class="logo">FRATELLI<span>CORSA</span></div>
+      <nav>
+        <a href="#collection">Collection</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#about">About</a>
+        <a href="#journal">Journal</a>
+      </nav>
+      <div>Cart (0)</div>
+    </header>
+
+    <div class="hero-content">
+      <h1>Precision<br>in Motion.</h1>
+      <div class="line"></div>
+      <p class="subhead">
+        Modern menswear inspired by engineering, speed, and the quiet confidence
+        of those who build rather than follow.
+      </p>
+      <a class="button" href="#collection">Shop Collection <span>→</span></a>
+    </div>
+
+    <div class="tag">
+      Engineered<br>
+      For The Drive
+    </div>
+  </main>
+
+  <section class="about" id="about">
+    <div>
+      <div class="eyebrow">About Fratelli Corsa</div>
+      <h2>Born in<br>Brooklyn.</h2>
+    </div>
+
+    <p>
+      Fratelli Corsa was founded by two brothers who pioneered motorsports in NYC,
+      building performance and aestheticism from our Brooklyn garage. Inspired by
+      precision machines, street culture, and the discipline of automotive craft,
+      the brand translates speed, restraint, and mechanical beauty into modern
+      menswear.
+    </p>
+  </section>
+
+  <section class="cards" id="collection">
+    <div class="card">
+      <h3>Graphic Tees</h3>
+      <p>Heavyweight essentials with bold motorsport graphics, oversized proportions, and garage-built attitude.</p>
+    </div>
+
+    <div class="card">
+      <h3>Driving Layers</h3>
+      <p>Jackets, overshirts, and technical layers designed with structure, movement, and precision.</p>
+    </div>
+
+    <div class="card">
+      <h3>Garage Codes</h3>
+      <p>Carbon, chrome, asphalt, smoke, rubber, steel. A visual language built from performance culture.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© Fratelli Corsa</div>
+    <div>Brooklyn / New York City</div>
+  </footer>
+
+</body>
+</html>
